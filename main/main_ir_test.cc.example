@@ -1,0 +1,35 @@
+#include <esp_log.h>
+#include <nvs_flash.h>
+#include <esp_event.h>
+#include "test_ir_sensors.h"
+
+#define TAG "main_ir_test"
+
+/**
+ * Chương trình main đơn giản chỉ để test IR sensors
+ * 
+ * Build: idf.py build flash monitor
+ * (Tạm comment code trong main/main.cc nếu cần)
+ */
+extern "C" void app_main(void)
+{
+    ESP_LOGI(TAG, "===========================================");
+    ESP_LOGI(TAG, "   IR SENSORS TEST - STANDALONE MODE");
+    ESP_LOGI(TAG, "===========================================");
+    
+    // Init NVS (required by ESP-IDF)
+    esp_err_t ret = nvs_flash_init();
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        ESP_ERROR_CHECK(nvs_flash_init());
+    }
+    
+    // Init event loop (required)
+    ESP_ERROR_CHECK(esp_event_loop_create_default());
+    
+    ESP_LOGI(TAG, "Starting IR sensor test...");
+    ESP_LOGI(TAG, "");
+    
+    // Run test (this function never returns)
+    test_ir_sensors();
+}
